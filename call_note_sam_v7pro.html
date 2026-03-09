@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<title>Call Note</title>
+
+<style>
+   .glitter-ptp{
+  display:inline-flex;
+  align-items:center;
+  position:relative;
+}
+
+.glitter-ptp::after{
+  content:" ✨";
+  margin-left:8px;
+  font-size:16px;
+  animation:sparkle 1.8s infinite ease-in-out;
+}
+
+@keyframes sparkle{
+  0%{opacity:.2; transform:scale(.9);}
+  50%{opacity:1; transform:scale(1.25);}
+  100%{opacity:.2; transform:scale(.9);}
+}
+   /* =====================================================
+   BASE LAYOUT
+===================================================== */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    #bff2e6 0%,
+    #d9fff5 40%,
+    #a8e6d7 100%
+  );
+}
+
+.container {
+  background: #f2fbf8;
+  padding: 30px;
+  border-radius: 18px;
+  max-width: 900px;
+  margin: 50px auto;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+h2{
+  text-align:center;
+  font-family:'Poppins', sans-serif;
+  font-weight:600;
+  color:#4ca89a;
+  letter-spacing:1px;
+  font-size:24px;
+}
+
+.section {
+  margin-top: 6px;
+  margin-bottom: 35px;
+  padding-left: 6px;
+  border-left: 3px solid #ddd;
+}
+
+.section p {
+  margin: 4px 0 2px 0;
+}
+
+
+/* =====================================================
+   GLOBAL INPUTS
+===================================================== */
+
+label {
+  display:block;
+  margin-top:6px;
+  font-weight:bold;
+}
+
+input[type="date"],
+input[type="number"],
+input[type="text"]{
+  border-radius:25px;
+  padding:10px 14px;
+  border:1px solid #ccc;
+  width:100%;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+textarea{
+  width:100%;
+  padding:8px;
+  margin-top:4px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+textarea{
+  resize:vertical;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked{
+  transform:scale(1.15);
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+button{
+  margin-top:15px;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+  background:#c70160;
+  color:white;
+}
+
+button:not(.rach-btn):not(.confirm-btn){
+  width:100%;
+}
+
+.confirm-btn{
+  display:inline-block;
+  width:auto;
+  padding:8px 16px;
+  border-radius:999px;
+
+  background:#4ca89a;
+  color:white;
+
+  font-size:13px;
+  font-weight:600;
+  border:none;
+  cursor:pointer;
+
+  transition:all .2s ease;
+}
+
+.confirm-btn:hover{
+  background:#3d8f83;
+  transform:translateY(-1px);
+}
+
+
+/* =====================================================
+   ROWS & CONTROLS
+===================================================== */
+
+.radio-row{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-top:6px;
+}
+
+.radio-row label{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+}
+
+.check-row{
+  display:flex;
+  align-items:center;
+  gap:25px;
+  margin-top:6px;
+  font-weight:bold;
+}
+
+.check-row input{
+  width:18px;
+  height:18px;
+  cursor:pointer;
+}
+
+.choice-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+
+/* =====================================================
+   CHOICE / RADIO STYLE OPTIONS
+===================================================== */
+
+.choice-option,
+.payment-option{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 14px;
+
+  border:2px solid #ddd;
+  border-radius:999px;
+  cursor:pointer;
+  background:#fff;
+  width:fit-content;
+
+  font-weight:500;
+  transition:all .2s ease;
+}
+
+.choice-option:hover,
+.payment-option:hover{
+  border-color:#ff2f7d;
+  background:#fff0f6;
+}
+
+.choice-option input,
+.payment-option input{
+  transform:scale(1.3);
+  accent-color:#c70160;
+}
+
+.choice-option.selected,
+.payment-option.selected{
+  border-color:#c70160;
+  background:#ffe6f0;
+}
+
+.payment-option span{
+  pointer-events:none;
+}
+
+.payment-option input:checked + span{
+  color:#c70160;
+}
+
+
+/* =====================================================
+   PAYMENT SECTION
+===================================================== */
+
+.payment-row{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-top:10px;
+  font-weight:bold;
+}
+
+.payment-details-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-top:10px;
+}
+
+.payment-details-row input{
+  max-width:180px;
+}
+
+.payment-details-row .small{
+  flex:0.8;
+}
+
+.payment-details-row .amount{
+  flex:1.2;
+}
+
+.payment-check-row{
+  display:flex;
+  gap:30px;
+  margin-top:10px;
+}
+
+.payment-check-row label{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-weight:600;
+}
+
+
+/* =====================================================
+   PAYMENT CARD
+===================================================== */
+
+.payment-card{
+  background:#fff6fb;
+  border:2px solid #ffc2dd;
+  padding:16px;
+  border-radius:16px;
+  margin-top:12px;
+  box-shadow:0 6px 16px rgba(0,0,0,0.05);
+}
+
+.payment-card input{
+  border:2px solid #ffd6e8;
+  border-radius:10px;
+  padding:10px;
+  font-weight:600;
+}
+
+.payment-card .check-row{
+  margin-top:10px;
+  gap:20px;
+}
+
+
+/* =====================================================
+   OWNER SECTION
+===================================================== */
+
+.owner-row{
+  display:flex;
+  flex-direction:row;
+  gap:14px;
+  margin-top:6px;
+}
+
+.owner-option{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 10px;
+
+  border:2px solid #ddd;
+  border-radius:10px;
+  background:#fff;
+  cursor:pointer;
+
+  font-weight:bold;
+  font-size:14px;
+
+  width:fit-content;
+  min-width:120px;
+
+  transition:all .25s ease;
+}
+
+.owner-option:hover{
+  border-color:#ff7eb3;
+  background:#fff0f6;
+}
+
+.owner-option input{
+  transform:scale(1.4);
+  accent-color:#c70160;
+}
+
+.owner-option.selected{
+  border-color:#c70160;
+  background:#ffe6f0;
+}
+
+
+/* =====================================================
+   REFINANCE
+===================================================== */
+
+.refinance-row{
+  display:flex;
+  gap:14px;
+  margin-top:8px;
+}
+
+.refinance-option{
+  flex:1;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+
+  padding:10px;
+
+  border:2px solid #ddd;
+  border-radius:10px;
+  background:#fff;
+
+  cursor:pointer;
+  font-weight:bold;
+
+  transition:all .25s ease;
+}
+
+.refinance-option:hover{
+  border-color:#6f42c1;
+  background:#f4f0ff;
+}
+
+.refinance-option input{
+  transform:scale(1.2);
+  accent-color:#6f42c1;
+}
+
+.refinance-option.selected{
+  border-color:#6f42c1;
+  background:#ece5ff;
+}
+
+
+/* =====================================================
+   PTP SECTION
+===================================================== */
+
+.ptp-main-row{
+  margin-top:40px;
+}
+
+.ptp-main-label{
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  font-weight:700;
+  font-size:20px;
+  cursor:pointer;
+
+  color:#3d8f83;
+}
+
+.ptp-main-label input{
+  width:22px;
+  height:22px;
+  accent-color:#4ca89a;
+}
+
+.ptp-box{
+  margin-top:20px;
+  padding:25px;
+
+  border-radius:16px;
+  background:#ffffff;
+  border:2px solid #a8e6d7;
+
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.ptp-row-fields{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  margin-bottom:20px;
+}
+
+.ptp-field{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.ptp-field label{
+  font-size:14px;
+  font-weight:600;
+  color:#4ca89a;
+  margin-bottom:15px;
+}
+
+.ptp-field input{
+  padding:10px 14px;
+  border-radius:12px;
+
+  border:2px solid #d9fff5;
+  background:#f7fffc;
+
+  font-size:14px;
+  transition:.2s ease;
+
+  width:60%;
+  max-width:280px;
+}
+
+.ptp-row-fields .ptp-field input{
+  width:180px;
+}
+
+.ptp-field input:focus{
+  border-color:#4ca89a;
+  outline:none;
+}
+
+.ptp-check-box{
+  display:flex;
+  justify-content:center;
+  margin-top:20px;
+}
+
+.ptp-check-content{
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  max-width:500px;
+
+  padding:15px 20px;
+  border-radius:14px;
+
+  border:2px solid #d9fff5;
+  background:#f7fffc;
+
+  font-size:14px;
+  line-height:1.4;
+  text-align:left;
+}
+
+.ptp-check-content input{
+  width:20px;
+  height:20px;
+  cursor:pointer;
+}
+
+
+/* =====================================================
+   RACH SECTION
+===================================================== */
+
+/* RACH CARD */
+
+.rach-section{
+  max-width:520px;
+  margin:40px auto;
+  padding:24px 26px;
+
+  border-radius:16px;
+
+  background:#ffffff;
+
+  border:1.5px solid #e8ddff;
+
+  box-shadow:0 8px 22px rgba(0,0,0,0.06);
+}
+
+.rach-title{
+  text-align:center;
+  margin-bottom:18px;
+
+  font-size:15px;
+  font-weight:600;
+
+  color:#6f42c1;
+  letter-spacing:.5px;
+}
+
+.rach-btn{
+  display:inline-block;
+  width:auto;
+  margin:0 auto 15px auto;
+
+  padding:8px 16px;
+
+  background:#6f42c1;
+  color:white;
+
+  border:none;
+  border-radius:10px;
+
+  font-size:14px;
+  font-weight:600;
+
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.rach-btn:hover{
+  background:#5a32a3;
+}
+
+.rach-section .section{
+  text-align:center;
+  border-left:none;
+  padding-left:0;
+}
+
+.rach-options{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.rach-option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  padding:10px 14px;
+
+  border-radius:10px;
+
+  border:1px solid #ece5ff;
+
+  background:#faf8ff;
+
+  font-size:13px;
+
+  transition:all .2s ease;
+}
+
+.rach-option:hover{
+  background:#f3eeff;
+  border-color:#d8c9ff;
+}
+
+.rach-option input{
+  width:18px;
+  height:18px;
+  accent-color:#6f42c1;
+}
+
+
+/* =====================================================
+   BALANCE FIELD
+===================================================== */
+
+.balance-wrapper{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:20px;
+}
+
+.balance-wrapper input{
+  width:200px !important;
+  text-align:center;
+}
+
+
+/* =====================================================
+   SUMMARY BOX
+===================================================== */
+
+#summary{
+  font-family:'Quicksand',sans-serif;
+  font-size:14px;
+
+  letter-spacing:.6px;
+  line-height:1.6;
+
+  background-color:#ffffff;
+  border:2px solid #a8e6d7;
+  border-radius:14px;
+
+  padding:18px;
+  width:100%;
+
+  resize:none;
+
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.04);
+}
+.date-row{
+  display:flex;
+  justify-content:center;
+  gap:35px;
+  margin-top:20px;
+}
+
+.date-field{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.date-field input{
+  width:170px !important;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AGENT MODAL -->
+<div id="agentModal" style="position:fixed; inset:0; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; z-index:9999;">
+  <div style="background:white; padding:25px; border-radius:12px; width:300px; text-align:center;">
+    <h3>Agent Information</h3>
+
+    <label>Agent Name</label>
+    <input id="modalAgentName">
+
+    <label style="margin-top:10px;">Agent Email</label>
+    <input id="modalAgentEmail">
+
+    <button onclick="saveAgentInfo()">Save</button>
+  </div>
+</div>
+
+<div class="container">
+<h2>🎀✨Call Note✨🎀</h2>
+
+<label>Customer Name</label>
+<input id="customerName">
+<div class="section">
+  <div class="check-row">
+  <input type="checkbox" id="isThirdParty">
+  <label for="isThirdParty">Is Third Party</label>
+</div>
+
+  <div id="thirdPartySection" style="display:none;">
+
+    <label>Third Party Name</label>
+    <input id="thirdPartyName">
+
+    <p><strong>Is authorized?</strong></p>
+
+<div class="choice-row">
+
+  <label class="choice-option">
+    <input type="radio" name="authorized" value="yes">
+    <span>✔️ Yes</span>
+  </label>
+
+  <label class="choice-option">
+    <input type="radio" name="authorized" value="no">
+    <span>❌ No</span>
+  </label>
+
+</div>
+
+    <div id="authorizationDetails" style="display:none;">
+      <p><strong>Where is it documented?</strong></p>
+      <div class="choice-row">
+  <label class="choice-option">
+    <input type="radio" name="docType" value="documents">
+    <span>📄 Documents</span>
+  </label>
+
+  <label class="choice-option">
+    <input type="radio" name="docType" value="notes">
+    <span>📝 Notes</span>
+  </label>
+</div>
+
+      <div id="notesDate" style="display:none;">
+        <label>Authorization date</label>
+        <input type="date" id="authDate">
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="section">
+<div class="check-row">
+  <input type="checkbox" id="miniMiranda">
+  <label for="miniMiranda">Mini Miranda</label>
+</div>
+</div>
+  </div>
+  <div class="section">
+  <h3 style="color:#d63384;">Account Maintenance</h3>
+<p><strong>Information Status</strong></p>
+
+<div class="choice-row">
+  <label class="choice-option">
+    <input type="radio" name="infoStatus" value="same">
+    <span>✅ All the same</span>
+  </label>
+
+  <label class="choice-option">
+    <input type="radio" name="infoStatus" value="change">
+    <span>✏️ Some changes</span>
+  </label>
+</div>
+
+<div id="accountChanges" style="display:none;">
+  <!-- ADDRESS -->
+  <p><strong>Address</strong></p>
+  <div class="choice-row">
+    <label class="choice-option">
+      <input type="radio" name="addressChange" value="same">
+      <span>🏠 Same</span>
+    </label>
+    <label class="choice-option">
+      <input type="radio" name="addressChange" value="change">
+      <span>✏️ Change</span>
+    </label>
+  </div>
+
+  <div id="addressFields" style="display:none;">
+    <input id="oldAddress" placeholder="Old address">
+    <input id="newAddress" placeholder="New address">
+  </div>
+
+  <!-- EMAIL -->
+  <p><strong>Email</strong></p>
+  <div class="choice-row">
+    <label class="choice-option">
+      <input type="radio" name="emailChange" value="same">
+      <span>📧 Same</span>
+    </label>
+    <label class="choice-option">
+      <input type="radio" name="emailChange" value="change">
+      <span>✏️ Change</span>
+    </label>
+  </div>
+
+  <div id="emailFields" style="display:none;">
+    <input id="oldEmail" placeholder="Old email">
+    <input id="newEmail" placeholder="New email">
+  </div>
+
+  <!-- PHONE -->
+  <p><strong>Phone</strong></p>
+  <div class="choice-row">
+    <label class="choice-option">
+      <input type="radio" name="phoneChange" value="same">
+      <span>📱 Same</span>
+    </label>
+    <label class="choice-option">
+      <input type="radio" name="phoneChange" value="change">
+      <span>✏️ Change</span>
+    </label>
+  </div>
+
+  <div id="phoneFields" style="display:none;">
+    <input id="oldPhone" placeholder="Old phone">
+    <input id="newPhone" placeholder="New phone">
+  </div>
+  </div>
+</div>
+<div class="section">
+<p><strong>Payment Method</strong></p>
+<div class="payment-row">
+
+  <label class="payment-option">
+    <input type="radio" name="paymentMethod" value="dc">
+    <span>💳 Debit Card</span>
+  </label>
+
+  <label class="payment-option">
+    <input type="radio" name="paymentMethod" value="ach">
+    <span>🏦 ACH</span>
+  </label>
+
+</div>
+
+<div id="dcDetails" class="payment-card" style="display:none;">
+
+  <strong>💳 Debit Card</strong>
+
+  <!-- fila inputs -->
+  <div class="payment-details-row">
+
+    <input id="dcLast4" class="small" maxlength="4" placeholder="****">
+
+    <input id="dcAmount" class="amount" type="number" placeholder="$ Amount">
+
+  </div>
+
+  <!-- fila checkboxes -->
+  <div class="payment-check-row">
+
+    <label>
+      <input type="checkbox" id="dcIVR">
+      IVR
+    </label>
+
+    <label>
+      <input type="checkbox" id="dcSecure">
+      Secure Agent
+    </label>
+
+  </div>
+
+</div>
+</div>
+
+</div>
+
+<div id="achDetails" class="payment-card" style="display:none;">
+
+  <strong>🏦 ACH</strong>
+
+  <div class="payment-details-row">
+
+    <input id="achLast4" class="small" maxlength="4" placeholder="****">
+
+    <input id="achAmount" class="amount" type="number" placeholder="$ Amount">
+
+  </div>
+<div class="payment-check-row">
+
+  <label>
+    <input type="checkbox" id="achTimeframe">
+    Reminded member ACH may take 3–5 business days to process
+  </label>
+
+</div>
+</div>
+
+<p><strong>Is the account holder the payment owner?</strong></p>
+
+<div class="owner-row">
+
+  <label class="owner-option">
+    <input type="radio" name="paymentOwner" value="yes">
+    <span>✔️ Yes</span>
+  </label>
+
+  <label class="owner-option">
+    <input type="radio" name="paymentOwner" value="no">
+    <span>❌ No</span>
+  </label>
+
+</div>
+
+<div id="authorizedPayer" style="display:none;">
+  <label>Authorized payer name</label>
+  <input id="payerName">
+</div>
+</div>
+<!-- TRANSACTION INFO -->
+<div style="margin-top:15px;">
+
+  <!-- Confirmation -->
+   
+<!-- Confirmation -->
+
+<div style="margin-bottom:10px;">
+
+  <button class="confirm-btn" type="button" onclick="toggleConfirmation()">
+    Confirmation Number
+  </button>
+
+  <div id="confirmationBox" style="display:none; margin-top:8px;">
+    <input type="text" id="confirmationInput"
+           placeholder="Enter confirmation number"
+           oninput="updateConfirmation()">
+  </div>
+<div class="balance-wrapper">
+
+<label>🪙 Balance 🪙 </label>
+
+<input type="number" id="balance" placeholder="$">
+
+</div>
+</div>
+
+
+
+</div>
+
+</div>
+
+<div class="section">
+<!-- PTP SECTION -->
+<div style="margin-top:15px;">
+
+  <div class="ptp-main-row">
+  <label class="ptp-main-label glitter-ptp">
+    <input type="checkbox" id="ptpToggle" onchange="buildSummary(); togglePTP();">
+    <span>Promise to Pay</span>
+  </label>
+</div>
+
+<div id="ptpBox" class="ptp-box" style="display:none;">
+
+  <div class="ptp-row-fields">
+  <div class="ptp-field">
+    <label>Date</label>
+    <input type="date" id="ptpDate">
+  </div>
+
+  <div class="ptp-field">
+    <label>Amount</label>
+    <input type="number" id="ptpAmount" placeholder="Enter amount">
+  </div>
+</div>
+
+    <!-- RACH Reminder -->
+ <!-- RACH Reminder -->
+<div class="ptp-check-box">
+  <label class="ptp-check-content">
+    <input type="checkbox" id="rachResume">
+    Advised member that RACH will resume once the account is brought current.
+  </label>
+</div>
+
+  </div>
+
+</div>
+
+<div class="date-row">
+
+  <div class="date-field">
+    <label>Future Payment Date</label>
+    <input type="date" id="paymentDate">
+  </div>
+
+  <div class="date-field">
+    <label>Fee Due Date</label>
+    <input type="date" id="feeDueDate">
+  </div>
+
+</div>
+
+
+</div>
+
+
+
+<div class="rach-section">
+
+  <h3 class="rach-title">RACH</h3>
+
+  <div class="section">
+    <button class="rach-btn" onclick="generateRACH()">Disable RACH</button>
+  </div>
+
+  <div class="rach-options">
+
+    <label class="rach-option">
+      <input type="checkbox" id="rachDeclined" onchange="buildSummary()">
+      RACH was offered; member declined enrollment.
+    </label>
+
+    <label class="rach-option">
+      <input type="checkbox" id="rachUnavailable" onchange="buildSummary()">
+      RACH enrollment not available due to upcoming due date.
+    </label>
+
+  </div>
+
+</div>
+</div>
+<div class="section">
+  <p><strong>Can refinance?</strong></p>
+
+<div class="refinance-row">
+  <label class="refinance-option">
+    <input type="radio" name="canRefinance" value="yes">
+    <span>💜 Yes</span>
+  </label>
+
+  <label class="refinance-option">
+    <input type="radio" name="canRefinance" value="no">
+    <span>🚫 No</span>
+  </label>
+</div>
+  <div id="refinanceOptions" style="display:none;">
+
+  <p><strong>What does the member want to do?</strong></p>
+
+  <div class="ref-action-row">
+    <label class="ref-action-option">
+      <input type="radio" name="refinanceAction" value="pas">
+      <span>🔁 Transfer to PAS</span>
+    </label>
+
+    <label class="ref-action-option">
+      <input type="radio" name="refinanceAction" value="noApply">
+      <span>🚫 Does not want to apply</span>
+    </label>
+  </div>
+
+</div> <!-- 🔥 CLOSE refinanceOptions -->
+<div class="notes-section">
+  <label for="notes">Additional Notes</label>
+  <textarea id="notes" rows="4"></textarea>
+</div>
+
+<!-- ================= SUMMARY SECTION ================= -->
+
+<div class="section">
+
+  <button onclick="generateAndCopy()" style="background:#6f42c1;">
+Generate & Copy Summary
+</button>
+  <button onclick="resetForm()" style="background:#999;">Reset</button>
+
+  <label>Final Summary</label>
+  <textarea id="summary" rows="8" readonly></textarea>
+
+</div>
+
+</div> <!-- 🔥 CLOSE container -->
+<script>
+    function generateAndCopy(){
+  buildSummary();
+  navigator.clipboard.writeText(summary.value);
+  alert("Summary copied 💜");
+}
+/* ---------- AGENT MODAL ---------- */
+// ADDRESS
+document.querySelectorAll('input[name="addressChange"]').forEach(r =>
+  r.addEventListener("change", () => {
+    addressFields.style.display = r.value === "change" ? "block" : "none";
+  })
+);
+
+// EMAIL
+document.querySelectorAll('input[name="emailChange"]').forEach(r =>
+  r.addEventListener("change", () => {
+    emailFields.style.display = r.value === "change" ? "block" : "none";
+  })
+);
+
+// PHONE
+document.querySelectorAll('input[name="phoneChange"]').forEach(r =>
+  r.addEventListener("change", () => {
+    phoneFields.style.display = r.value === "change" ? "block" : "none";
+  })
+  
+);
+/* ACCOUNT MAINTENANCE TOGGLE */
+
+const accountChanges = document.getElementById("accountChanges");
+
+document.querySelectorAll('input[name="infoStatus"]').forEach(r =>
+  r.addEventListener("change", () => {
+    accountChanges.style.display = r.value === "change" ? "block" : "none";
+  })
+);
+const isThirdParty = document.getElementById("isThirdParty");
+const thirdPartySection = document.getElementById("thirdPartySection");
+const authorizationDetails = document.getElementById("authorizationDetails");
+const notesDate = document.getElementById("notesDate");
+
+isThirdParty.addEventListener("change", () => {
+  thirdPartySection.style.display = isThirdParty.checked ? "block" : "none";
+});
+
+document.querySelectorAll('input[name="authorized"]').forEach(r =>
+  r.addEventListener("change", () => {
+    authorizationDetails.style.display = r.value === "yes" ? "block" : "none";
+  })
+);
+document.querySelectorAll('input[name="canRefinance"]').forEach(r =>
+  r.addEventListener("change", () => {
+    refinanceOptions.style.display = r.value === "yes" ? "block" : "none";
+  })
+);
+document.querySelectorAll('input[name="docType"]').forEach(r =>
+  r.addEventListener("change", () => {
+    notesDate.style.display = r.value === "notes" ? "block" : "none";
+  })
+);
+function saveAgentInfo() {
+  const name = modalAgentName.value.trim();
+  const email = modalAgentEmail.value.trim();
+
+  if (!name || !email) return alert("Please enter name and email");
+
+  localStorage.setItem("agentName", name);
+  localStorage.setItem("agentEmail", email);
+  agentModal.style.display = "none";
+}
+
+window.addEventListener("load", () => {
+  if (!localStorage.getItem("agentName")) {
+    agentModal.style.display = "flex";
+  }
+});
+
+/* ---------- PAYMENT TOGGLES ---------- */
+const authorizedPayer = document.getElementById("authorizedPayer");
+
+document.querySelectorAll('input[name="paymentOwner"]').forEach(r =>
+  r.addEventListener("change", () => {
+    authorizedPayer.style.display = r.value === "no" ? "block" : "none";
+  })
+);
+document.querySelectorAll('input[name="paymentMethod"]').forEach(r => {
+  r.addEventListener("change", () => {
+    dcDetails.style.display = r.value === "dc" ? "block" : "none";
+    achDetails.style.display = r.value === "ach" ? "block" : "none";
+  });
+});
+
+/* ---------- RACH ---------- */
+
+function generateRACH() {
+  const email = localStorage.getItem("agentEmail");
+  if (!email) return alert("Missing agent info");
+
+  const now = new Date();
+  const date = now.toLocaleDateString("en-US");
+  const time = now.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"});
+
+  const text = `RACH deactivated per customer request // on ${date} at ${time} by agent ${email}`;
+
+  notes.value += (notes.value ? "\n" : "") + text;
+  
+}
+
+/* ---------- SUMMARY ---------- */
+
+function formatDate(dateString) {
+  if (!dateString) return "";
+
+  const parts = dateString.split("-"); // yyyy-mm-dd
+  const year = parts[0];
+  const month = parts[1];
+  const day = parts[2];
+
+  return month + "/" + day + "/" + year;
+}
+function togglePTP() {
+  const box = document.getElementById("ptpBox");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+function buildSummary() {
+  summary.value = "";
+
+  if (customerName.value) summary.value += "Customer: " + customerName.value + "/";
+  if (miniMiranda.checked) summary.value += "Mini Miranda provided/";
+ /* ---------- ACCOUNT MAINTENANCE ---------- */
+const infoStatus = document.querySelector('input[name="infoStatus"]:checked');
+
+if (infoStatus?.value === "same") {
+  summary.value += "All the information remains the same: address, phone and email./";
+}
+  const addressChange = document.querySelector('input[name="addressChange"]:checked');
+  if (addressChange) {
+    if (addressChange.value === "same") {
+      summary.value += "Address verified – no changes./";
+    }
+    if (addressChange.value === "change" && oldAddress.value && newAddress.value) {
+      summary.value += `Address updated from "${oldAddress.value}" to "${newAddress.value}"/`;
+    }
+  }
+
+  const emailChange = document.querySelector('input[name="emailChange"]:checked');
+  if (emailChange) {
+    if (emailChange.value === "same") {
+      summary.value += "Email verified – no changes./";
+    }
+    if (emailChange.value === "change" && oldEmail.value && newEmail.value) {
+      summary.value += `Email updated from "${oldEmail.value}" to "${newEmail.value}"/`;
+    }
+  }
+
+  const phoneChange = document.querySelector('input[name="phoneChange"]:checked');
+  if (phoneChange) {
+    if (phoneChange.value === "same") {
+      summary.value += "Phone verified – no changes./";
+    }
+    if (phoneChange.value === "change" && oldPhone.value && newPhone.value) {
+      summary.value += `Phone updated from "${oldPhone.value}" to "${newPhone.value}"/`;
+    }
+  }
+  /* ---------- PAYMENT ---------- */
+  const pm = document.querySelector('input[name="paymentMethod"]:checked');
+  if (pm) {
+
+    if (pm.value === "dc" && dcLast4.value && dcAmount.value) {
+      summary.value += `Member made a payment with a DC ***${dcLast4.value} for the amount of $${dcAmount.value}/`;
+
+      if (dcIVR.checked) {
+        summary.value += `IVR: Transfer to IVR to add a new DC for $${dcAmount.value}/`;
+      }
+
+      if (dcSecure.checked) {
+        summary.value += `Secure Agent: Transfer with a secure agent to add a new DC for $${dcAmount.value}/`;
+      }
+    }
+
+    if (pm.value === "ach" && achLast4.value && achAmount.value) {
+      summary.value += `Member made a payment with an ACH ***${achLast4.value} for the amount of $${achAmount.value}/`;
+    }
+    if (achTimeframe.checked) {
+  summary.value += "Advised member ACH may take 3–5 business days to process./";
+}
+ /* ---------- CONFIRMATION ---------- */
+  const confirmation = document.getElementById("confirmationInput")?.value;
+  if (confirmation) {
+    summary.value += `Confirmation number: ${confirmation}/`;
+  }
+    const paymentOwner = document.querySelector('input[name="paymentOwner"]:checked');
+    if (paymentOwner?.value === "no" && payerName.value) {
+      summary.value += `Authorized by: ${payerName.value}/`;
+    }
+  }
+
+  /* ---------- PTP ---------- */
+  const ptpChecked = document.getElementById("ptpToggle")?.checked;
+  const ptpAmount = document.getElementById("ptpAmount")?.value;
+  const rachResume = document.getElementById("rachResume")?.checked;
+
+  if (ptpChecked && ptpDate.value) {
+    summary.value += `Promise to pay $${ptpAmount || "0"} on ${formatDate(ptpDate.value)}/`;
+
+    if (rachResume) {
+      summary.value += "Advised member that RACH will resume once the account is brought current./";
+    }
+  }
+
+  if (paymentDate.value) summary.value += "Future Payment date " + formatDate(paymentDate.value) + "/";
+  if (feeDueDate.value) summary.value += "Fee due date " + formatDate(feeDueDate.value) + "/";
+  if (balance.value) summary.value += "Balance $" + balance.value + "/";
+
+
+  /* ---------- RACH STATUS (🔥 FIXED HERE) ---------- */
+  const rachDeclined = document.getElementById("rachDeclined")?.checked;
+  const rachUnavailable = document.getElementById("rachUnavailable")?.checked;
+
+  if (rachDeclined) {
+    summary.value += "RACH was offered; member declined enrollment./";
+  }
+
+  if (rachUnavailable) {
+    summary.value += "RACH enrollment not available due to upcoming due date./";
+  }
+
+  /* ---------- THIRD PARTY ---------- */
+  if (isThirdParty.checked) {
+    summary.value += "Third Party: " + thirdPartyName.value + "/";
+
+    const auth = document.querySelector('input[name="authorized"]:checked');
+    if (auth?.value === "yes") {
+      const doc = document.querySelector('input[name="docType"]:checked');
+      if (doc?.value === "notes") {
+        summary.value += "Authorized – documented in notes on " + formatDate(authDate.value) + "/";
+      } else {
+        summary.value += "Authorized – documented in documents/";
+      }
+    } else {
+      summary.value += "Not authorized/";
+    }
+  }
+
+  /* ---------- REFINANCE ---------- */
+  const canRef = document.querySelector('input[name="canRefinance"]:checked');
+  if (canRef) {
+    if (canRef.value === "no") {
+      summary.value += "Member wants to refinance, but the offer is not available at the moment./";
+    }
+    if (canRef.value === "yes") {
+      const action = document.querySelector('input[name="refinanceAction"]:checked');
+      if (action?.value === "pas") summary.value += "Member qualifies for refinance. Transferred to PAS./";
+      if (action?.value === "noApply") summary.value += "Member qualifies for refinance but does not want to apply./";
+    }
+  }
+
+ 
+
+ 
+  /* ---------- NOTES ---------- */
+  if (notes.value) summary.value += "Notes: " + notes.value + "/";
+}
+/* ---------- COPY ---------- */
+
+function copySummary() {
+  navigator.clipboard.writeText(summary.value);
+  alert("Copied 💖");
+}
+
+
+
+function toggleConfirmation() {
+  const box = document.getElementById("confirmationBox");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+function updateConfirmation() {
+  buildSummary();
+}
+/* ---------- RESET ---------- */
+function resetForm() {
+
+  document.querySelectorAll("input").forEach(i=>{
+    if(i.type==="radio"||i.type==="checkbox"){
+      i.checked=false;
+    }else{
+      i.value="";
+    }
+  });
+
+  document.querySelectorAll("textarea").forEach(t=>t.value="");
+
+  document.querySelectorAll("input[type='date']").forEach(d=>d.value="");
+
+  // esconder secciones
+  dcDetails.style.display="none";
+  achDetails.style.display="none";
+  ptpBox.style.display="none";
+  thirdPartySection.style.display="none";
+  authorizationDetails.style.display="none";
+  accountChanges.style.display="none";
+  authorizedPayer.style.display="none";
+  refinanceOptions.style.display="none";
+  confirmationBox.style.display="none";
+
+  summary.value="";
+}
+</script>
+
+</body>
+</html>
